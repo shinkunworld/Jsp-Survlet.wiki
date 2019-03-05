@@ -39,10 +39,40 @@ URL2 다시 요청을 보낸다. 따라서 처음 보냈던 최초의 요청정�
 ### 코드로서의 차이
 >Redirect
 ```{.java}
+import java.io.IOException;
 
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+
+@WebServlet("/Redirect")
+public class Redirect extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+
+	protected void doGet(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+		response.sendRedirect("/example/sampleServlet");
 ```
 >Forward
 ```{.java}
-RequestDispatcher dispatcher = request.getRequestDispatcher("/result.jsp");
-		d.forward(request, response);
+import java.io.IOException;
+import javax.servlet.RequestDispatcher;//임폴트 추가 
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+@WebServlet("/Forward")
+public class Forward extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+
+	protected void doGet(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+		RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/jsp/forward.jsp");
+		dispatcher.forward(request, response);
+	}
 ```
