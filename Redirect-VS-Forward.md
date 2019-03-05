@@ -1,7 +1,7 @@
 # Redirect 와 Forward의 차이
 #### Jsp환경에서 현재 작업중인 페이지에서 다른페이지로 이동하는 두가지의 방식의 페이지 전환기능.
 ***
-#### 사례를 통해 redirect와 forward의 차이점에 대해 감을 잡아보자.
+#### 사례를 통해 redirect와 forward의 차이점
 >여기서 고객은 클라이언트이고, 123번은 URL이며, 상담원은 서버가 된다.
 
 ### Redirect
@@ -31,6 +31,18 @@ Redirect | Forward
 URL변화 | URL변화 X
 객체의 재사용X | 객체의 재사용
 
->Redirect의 경우 최초 요청을 받은 URL1에서 클라이언트에 Redirect할 URL2를 리턴하고, 클라이언트에게 전혀 새로운 요청을 생성하요 URL2 다시 요청을 보낸다. 따라서 처음 보냈던 최초의 요청정보는 더이상 유효하지 않게 된다.
+>Redirect의 경우 최초 요청을 받은 URL1에서 클라이언트에 Redirect할 URL2를 리턴하고, 클라이언트에게 전혀 새로운 요청을 생성하여
+URL2 다시 요청을 보낸다. 따라서 처음 보냈던 최초의 요청정보는 더이상 유효하지 않게 된다.
 ***
 ### 즉 ,시스템(session,DB)에 변화가 생기는 요청（로그인, 회원가입, 글쓰기）의 경우 redirect방식으로 응답하는 것이 바람직하며, 시스템에 변화가 생기지 않는 단순조회(리스트보기,검색)의 경우 forward방식으로 응답하는 것이 바람직하다.
+
+### 코드로서의 차이
+>Redirect
+```{.java}
+
+```
+>Forward
+```{.java}
+RequestDispatcher dispatcher = request.getRequestDispatcher("/result.jsp");
+		d.forward(request, response);
+```
