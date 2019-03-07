@@ -1,24 +1,18 @@
 ## 자바 EL(Expression Language) 표현언어 정리
 ----------
-
 Expression Language, 표현언어는 값을 표현하는데 사용되는 새로운 script 언어로 jsp의 기본문법을 보완하는 역할을 한다. 
 보통 jsp에 쓰이는 스크립트릿 등을 줄여 영역값을 일일이 받아 출력하는 수고로움을 덜 수 있으며 코드도 간결해진다. 
 
 <Strong>기본적으로 스크립트릿 <% %> 안이 아닌 HTML 영역에 ${ }을 사용한다.</Strong>
-
 ------------------------------------------------
-
 #### 1. 영역(Scope) 객체값 가져와 출력하기
-
-
 -${key} : request,session,application 등 영역값을 가져올때.<br>
-> Ex01_Scope.jsp<br>
+Ex01_Scope.jsp<br>
 request.setAttribute("request", "aaa");<br>
 session.setAttribute("session", "bbb");<br>
 application.setAttribute("application", "ccc");<br>
 RequestDispatcher dis = request.getRequestDispatcher("Ex01_Scope_rec.jsp");<br>
 dis.forward(request,response);<br>
-
 
 위와 같이 request, session, application 영역에 각각 aaa, bbb, ccc라는 value를 set하고<br> 
 <Strong>forward</Strong>로 request 객체를 넘겼을 때, EL표현식을 사용하지 않으면 <br>
@@ -34,7 +28,7 @@ session 영역값 EL : ${session} <br>
 application 영역값 EL : ${application}<br> 
 
 결과:<br>
-> ${영역Scope.key} : <br> 
+${영역Scope.key} : <br> 
 영역이 다른데 키 값은 같은 경우가 종종 발생한다.<br>
 그럴때는 <Strong>영역Scope.key</Strong> 를 이용하면 해당 영역에 담긴 key의 value를 빼온다.<br>
 
@@ -46,7 +40,7 @@ request 영역값 EL : ${request}<br>
 session 영역값 EL : ${sessionScope.request} <br>
 application 영역값 EL : ${applicationScope.request}<br> 
 
-#### 2. <form> 태그에서 가져와 출력하기<br>
+#### 2. form 태그에서 가져와 출력하기
 ${param.name} : <br>
 html <form action="#">태그에서 submit을 이용하여 값을 받아올 때는 param.name을 쓴다.<br>
 이때 name은 <input> tag의 name이다.<br>
@@ -57,21 +51,14 @@ Ex02_Form.html<br>
     <input type="password" name="pw"><br>
     <input type="submit" value="전송"><br>
 </form><br>
- 
-
-
-이런 form 태그가 있다고 했을때, 원래는 
-다음과 같이 스크립트릿을 사용해야 하지만
-
+이런 form 태그가 있다고 했을때, 원래는 다음과 같이 스크립트릿을 사용해야 하지만
 
 <%
     String id = request.getParameter("id");
     String pw = request.getParameter("pw");
 %>
-     
      사용자 id : <%=id %><br>
      사용자 pw : <%=pw %><br>
-
 
 다음과 같이 줄일 수 있다.
 
@@ -80,13 +67,7 @@ Ex02_Form_rec.jsp
  사용자 PW : %{param.pw}
 
 결과:
-
-
-
-
-
-
-${paramValues.name[n]} : 
+> ${paramValues.name[n]} : 
 
 <form>태그에서 체크박스와 같이 여러개를 가져와야 할 경우 사용한다.
 배열을 일일이 빼듯이 옵션 개수만큼 일일이 써줘야 한다.
@@ -109,12 +90,7 @@ Ex02_Form_rec.jsp
 
 결과:
 
-
-
-
-
-
-3. Cookie영역값 가져와 출력하기
+#### 3. Cookie영역값 가져와 출력하기
 
 
 
