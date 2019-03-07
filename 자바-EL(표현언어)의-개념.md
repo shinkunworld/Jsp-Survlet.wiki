@@ -44,15 +44,16 @@ application 영역값 EL : ${applicationScope.request}<br>
 ${param.name} : <br>
 html <form action="#">태그에서 submit을 이용하여 값을 받아올 때는 param.name을 쓴다.<br>
 이때 name은 <input> tag의 name이다.<br>
-
+ ~~~
+   
 Ex02_Form.html<br>
 <form action="Ex02_Form_rec.jsp"><br>
     <input type="text" name="id"><br>
     <input type="password" name="pw"><br>
     <input type="submit" value="전송"><br>
 </form><br>
-이런 form 태그가 있다고 했을때, 원래는 다음과 같이 스크립트릿을 사용해야 하지만
-
+ ~~~
+이런 form 태그가 있다고 했을때, 원래는 다음과 같이 스크립트릿을 사용해야 하지만<br>
 <%
     String id = request.getParameter("id");
     String pw = request.getParameter("pw");
@@ -60,7 +61,7 @@ Ex02_Form.html<br>
      사용자 id : <%=id %><br>
      사용자 pw : <%=pw %><br>
 
-다음과 같이 줄일 수 있다.
+다음과 같이 줄일 수 있다.<br>
 
 Ex02_Form_rec.jsp
  사용자 ID : %{param.id}
@@ -95,7 +96,7 @@ Ex02_Form_rec.jsp
 
 
 다음과 같이 Cookie 영역에 key가 Cookie, value가 CookieValue인 값이 담겨 있다면
-
+ ~~~
 Ex03_Cookie.jsp
 <%
      Cookie cook = new Cookie("Cookie","CookieValue");
@@ -104,40 +105,27 @@ Ex03_Cookie.jsp
      response.sendRedirect("Ex03_Cookie_rec.jsp");
 %>
 
-
-cookie.key값.value로 가져올 수 있다.
-
-
+ ~~~
+cookie.key값.value로 가져올 수 있다.<br>
+결과:<br>
+ ~~~
 Ex03_Cookie_rec.jsp
 Cookie EL : ${cookie.Cookie.value}
+ ~~~
 
-
-
-결과:
-
-
-
-
-
-
-
-
-4. Scope에 담긴 객체 가져와 출력하기
-
+#### 4. Scope에 담긴 객체 가져와 출력하기
 
 MemberVO.java에 다음과 같은 필드가 있을때
-
+~~~
 MemberVO.java
 public class MemberVO {
      String id;
      String pw;
      String nick;
      String age;
-
-
+~~~
 request영역에 MemberVO 객체를 key "vo"라 명명하고, value에 vo 객체를 넣은 뒤 Ex04_VO_rec.jsp로 보냈다.
-
-
+~~~
 Ex04_VO.jsp
 <%   
      String id = "jason";
@@ -152,44 +140,34 @@ Ex04_VO.jsp
      dis.forward(request, response);
 %>
 
-
+~~~
 ${key.변수명}:
 
 EL식을 사용할때, request 영역에 올려진 key.변수명을 사용하면 실제 vo.getId() 와 같은 결과를 얻어낼 수 있다.
 해당 클래스에 존재하는 getter 메소드를 사용하는 방식이므로 실제로 getter 메소드가 존재해야 한다. 
 필드만 선언되어 있다고 해서 출력되지 않으니 주의.
-
+결과:
+~~~
 Ex04_VO.rec.jsp
 아디 EL : ${vo.id}
 비번 EL : ${vo.pw}
 닉 EL : ${vo.nick}
 나이 EL : ${vo.age}
+~~~
 
-
-결과:
-
-
-
-
-
-
-
-
-
-
-
-5. EL식 안에서 연산자 사용하기
+#### 5. EL식 안에서 연산자 사용하기
 
 EL식 안에서 기본 연산자가 사용가능하고, 삼항연산자를 이용해 간단한 조건문도 가능하다. 
 
 다만 Null값인지 아닌지 판별할 때는 비교연산자 '=='를 사용하지 않고 empty / not empty 라는 키워드를 사용한다.
-
+~~~
 Ex05_Cal.jsp
 <%
 request.setAttribute("num1", -8);
 request.setAttribute("num2", 9);
 %>
-
+~~~
+결과:
 num1+num2 = ${num1+num2} <br>
 num1-num2 = ${num1-num2} <br>
 num1*num2 = ${num1*num2} <br>
@@ -199,11 +177,6 @@ num1과 num2가 양수인가? ${(num1>0) && (num2>0)} <br>
 num1이 num2보다 큰가? ${num1>num2? '크다':'작다'} <br>
 num1이 null값인가? ${empty num1} <br>
 num1이 null값이 아닌가? ${not empty num1}
-
-
-
-결과:
-
 
 
 출처: https://kutar37.tistory.com/entry/자바-EL표현언어의-개념 [저장소]
