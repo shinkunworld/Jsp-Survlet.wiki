@@ -1,6 +1,6 @@
 #### jsp 문서에서 JSTL선언
 ~~~
-<%@ taglib uri="http://java.sun.com/sjp/jstl/core" prefix="c" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 ~~~
 >c라는 프리픽스로 시작하는 태그는 위에 URI에서 가져오는 태그다 라고 입력
 
